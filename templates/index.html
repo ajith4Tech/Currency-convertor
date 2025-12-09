@@ -1,0 +1,80 @@
+   
+{% extends 'base.html' %}
+
+{% block title %}
+Convert Currencies
+{% endblock title %}
+
+{% block body %}
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-3">
+  <br>
+    <img src="static/d9.jpg" class="card-img" alt="...">
+</div>
+<div class="col-md-5">
+<br>
+
+
+<br>
+<form action="/" method="post" class="jumbotron">
+  <br>
+  <h2 class="text-center text-white bg-primary">Currency Conversions</h2>
+  <br>
+  <select class="form-select-sm my-3" aria-label="Default select example" name="fromcurrency">
+    <option selected>From Currency</option>
+    {%for key,value in country.items()%}
+    <option type="text">{{key}}</option>
+
+    {%endfor%}
+    
+
+  </select>
+  <br>
+  <br>
+
+  <select class="form-select-sm my-3" aria-label="Default select example" name="tocurrency">
+    <option selected>To Currency</option>
+    {%for key,value in country.items()%}
+    <option type="text">{{key}}</option>
+    
+    {%endfor%}
+    
+
+  </select>
+  <br>
+  <br>
+
+
+    <input type="number" step="0.01" class="my-3" id="amount" placeholder="amount" name="amount">
+    <br>
+    <br>
+
+
+    <button type="submit" class="btn btn-danger">Calculate</button>
+    <br>
+    <br>
+    <h5>{{ fromcurrency }}
+         {{ amount }}  = {{ finalconv}} {{ tocurrency }}</h5>
+  </form>
+
+</div>
+
+
+
+<div class="col-md-4">
+  <br>
+    <img src="static/d7.jpg" class="card-img-top" alt="...">
+    <br>
+    <br>
+    <img src="static/d8.jpg" class="card-img-bottom" alt="...">
+</div>
+
+</div>
+
+</div>
+
+{% endblock body %}
